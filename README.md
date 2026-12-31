@@ -1,83 +1,82 @@
 <p align="center">
-  <img src="readmeAssets/tu-gabrovo-header.png" alt="logo">
+  <img src="readmeAssets/tu-gabrovo-header.png" alt="лого">
 </p>
 
-# Sensor Hub for Environmental Monitoring
-Thesis for the completion of a Electronics Master's degree.
+# Сензорен хъб за мониторинг на околната среда
+**Езици / Languages:** [Български](README.md) · [English](README.en.md)
 
-# Description
-This project involves the use of Arduino UNO R3 and various sensors to monitor temperature, humidity, and air quality. The information is transmitted via the serial port, where a Node.js server reads and provides an interface for visualizing the data.
+Дипломна работа за придобиване на магистърска степен по електроника.
 
-# Software
+## Описание
+В проекта се използват Arduino UNO R3 и различни сензори за измерване на температурата, влажността и качеството на въздуха. Данните се предават през сериен порт. Node.js сървърът ги прочита и предоставя уеб интерфейс за визуализация.
 
-## Arduino Software
-* Programming Language: **Arduino Programming Language**
+## Софтуер
 
-#### Used Libraries:
+### Софтуер за Arduino
+* Език за програмиране: **езикът за програмиране Arduino**
+
+#### Използвани библиотеки
 - **DHT.h**
 - **MQ135.h**
 - **LiquidCrystal.h**
 
-## Web Software
-* Programming Language: **JavaScript**
-* Markup and Styling: **HTML**, **CSS**
-#### Used Libraries:
+### Уеб софтуер
+* Език за програмиране: **JavaScript**
+* Езици за маркиране и стилизиране: **HTML**, **CSS**
 
-#### Server
+#### Използвани библиотеки
+
+##### Сървър
 - **express**
 - **socket.io**
 - **serialport**
 - **@serialport/parser-readline**
-#### Client
-- **socket.io** (via cdn)
-- **plotly.js** (via cdn)
 
-## Screenshots from UI
-<img src="readmeAssets/screen1.JPG" alt="screenshot" style="width: 700px;">
-<img src="readmeAssets/screen2.JPG" alt="screenshot" style="width: 700px;">
+##### Клиент
+- **socket.io** (чрез CDN)
+- **plotly.js** (чрез CDN)
 
-## Electric Circuit
-<img src="readmeAssets/IMG_0433.jpg" alt="arduino-circuit" style="width: 500px;">
-<img src="readmeAssets/IMG_0434.jpg" alt="arduino-circuit" style="width: 500px;">
+## Екранни снимки на интерфейса
+<img src="readmeAssets/screen1.JPG" alt="екранна снимка" style="width: 700px;">
+<img src="readmeAssets/screen2.JPG" alt="екранна снимка" style="width: 700px;">
 
+## Електрическа схема
+<img src="readmeAssets/IMG_0433.jpg" alt="схема с Arduino" style="width: 500px;">
+<img src="readmeAssets/IMG_0434.jpg" alt="схема с Arduino" style="width: 500px;">
 
-## Components
-- 	Single-board microcontroller: **Arduino UNO R3(ATmega328p)** Clone
-- Temperature and Humidity Sensor: **DHT22**
-- Noise Level sensor: **KY-037** 
-- Gas sensor: **MQ-135**
-- Display: **LCD1601A HD44780**
-- Potentiometer: 10k ohms
-- Resistors: 9x 220 ohms 1/4 W
-- LEDs: 2x 5MM RED, 1x 10MM WHITE, 1x 10MM GREEN
-- Breadbords: MB-102, 2x SYB-120
+## Компоненти
+- Едноплатков микроконтролер: клонинг на **Arduino UNO R3 (ATmega328p)**
+- Сензор за температура и влажност: **DHT22**
+- Сензор за ниво на шум: **KY-037**
+- Газов сензор: **MQ-135**
+- Дисплей: **LCD1601A HD44780**
+- Потенциометър: 10 kΩ
+- Резистори: 9 × 220 Ω, 1/4 W
+- Светодиоди: 2 × 5 mm червени, 1 × 10 mm бял, 1 × 10 mm зелен
+- Макетни платки: MB-102, 2 × SYB-120
 
-## Components Descriptions
-1. **DHT22 (Temperature and Humidity Sensor):**
-   The DHT22 sensor is used to measure both temperature and humidity levels in the environment. It communicates with the Arduino through a digital pin and provides accurate readings.
+## Описание на компонентите
+1. **DHT22 (сензор за температура и влажност):** Използва се за измерване на температурата и влажността на околната среда. Комуникира с Arduino през цифров пин и предоставя измерените стойности.
 
-2. **KY-037 (Noise Level Sensor):**
-   The KY-037 sensor detects noise. 
+2. **KY-037 (сензор за ниво на шум):** Сензорът KY-037 засича шум.
 
-3. **MQ-135 (Gas Sensor):**
-   The MQ-135 sensor is capable of sensing various gases such as alcohol, benzene, smoke, and CO2. In this project the sensor measure CO2.
+3. **MQ-135 (газов сензор):** MQ-135 може да засича различни газове, например алкохол, бензен, дим и CO₂. В този проект сензорът измерва CO₂.
 
-4. **LCD1601A HD44780 (Text Display):**
-   The LCD1601A HD44780 display is used to output the sensor readings. It provides a clear visual representation of the data, allowing users to monitor the atmospheric conditions easily.
+4. **LCD1601A HD44780 (текстов дисплей):** Дисплеят показва отчетените стойности от сензорите и позволява лесно наблюдение на условията на околната среда.
 
-## Setup and Installation
-1. Connect the Sensor Hub to the laptop via USB cable.
-2. Upload the sketch (`arduino.ino`) to the hub using the Arduino IDE.
-3. Start the Node.js server:
-    ```bash
-    cd node
-    npm install
-    node server.js
-    ```
-4. Open a web browser and visit http://localhost:3000 to view the interface.
+## Инсталиране и настройка
+1. Свържете сензорния хъб към лаптопа с USB кабел.
+2. Качете скицата (`arduino.ino`) на хъба чрез Arduino IDE.
+3. Стартирайте Node.js сървъра:
+   ```bash
+   cd node
+   npm install
+   node server.js
+   ```
+4. Отворете уеб браузър и посетете http://localhost:3000, за да видите интерфейса.
 
-## Interface
-- The interface visualizes the data from the sensors on WEB application and LCD Display.
+## Интерфейс
+- Интерфейсът визуализира данните от сензорите в уеб приложението и на LCD дисплея.
 
-## License
-This project is licensed under the [MIT License](LICENSE).
+## Лиценз
+Проектът е разпространяван под лиценза [MIT](LICENSE).
